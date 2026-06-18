@@ -32,6 +32,11 @@ Favorite Songs
 
 <div class="card">
 
+<img
+class="recommend-image"
+src="{{ url_for('static', filename='cover.jpg') }}"
+alt="Music Cover">
+
 <h3>{{ song.song_name }}</h3>
 
 <p>{{ song.artist }}</p>

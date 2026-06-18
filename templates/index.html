@@ -48,11 +48,10 @@ Search
 
 <div class="main-song">
 
-{% if song.image and song.image[-1]['#text'] %}
 <img
 class="cover-image"
-src="{{ song.image[-1]['#text'] }}">
-{% endif %}
+src="{{ url_for('static', filename='cover.jpg') }}"
+alt="Album Cover">
 
 <h2>{{ song.name }}</h2>
 
@@ -60,11 +59,13 @@ src="{{ song.image[-1]['#text'] }}">
 
 <form action="/favorite" method="POST">
 
-<input type="hidden"
+<input
+type="hidden"
 name="song"
 value="{{ song.name }}">
 
-<input type="hidden"
+<input
+type="hidden"
 name="artist"
 value="{{ song.artist }}">
 
@@ -90,17 +91,15 @@ Recommended Songs
 
 <div class="card">
 
-<div class="card">
-
 <img
 class="recommend-image"
-src="https://cdn-icons-png.flaticon.com/512/727/727218.png">
+src="{{ url_for('static', filename='cover.jpg') }}"
+alt="Music Cover">
 
 <h3>{{ track.name }}</h3>
 
 <p>{{ track.artist.name }}</p>
 
-</div>
 </div>
 
 {% endfor %}
