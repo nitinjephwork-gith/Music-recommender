@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Music Recommender</title>
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<nav>
+
+<div class="logo">
+🎵 Music Recommender
+</div>
+
+<div class="links">
+<a href="/">Home</a>
+<a href="/favorites">Favorites</a>
+<a href="/playlists">History</a>
+</div>
+
+</nav>
+
+<section class="hero">
+
+<h1>Discover Your Next Favorite Song</h1>
+
+<p>AI Powered Music Recommendation System</p>
+
+<form method="POST">
+
+<input
+type="text"
+name="song"
+placeholder="Search for a song..."
+required>
+
+<button type="submit">
+Search
+</button>
+
+</form>
+
+</section>
+
+{% if song %}
+
+<div class="main-song">
+
+{% if song.image and song.image[-1]['#text'] %}
+<img
+class="cover-image"
+src="{{ song.image[-1]['#text'] }}">
+{% endif %}
+
+<h2>{{ song.name }}</h2>
+
+<p>{{ song.artist }}</p>
+
+<form action="/favorite" method="POST">
+
+<input type="hidden"
+name="song"
+value="{{ song.name }}">
+
+<input type="hidden"
+name="artist"
+value="{{ song.artist }}">
+
+<button>
+❤️ Add To Favorites
+</button>
+
+</form>
+
+</div>
+
+{% endif %}
+
+{% if recommendations %}
+
+<h2 class="section-title">
+Recommended Songs
+</h2>
+
+<div class="grid">
+
+{% for track in recommendations %}
+
+<div class="card">
+
+<div class="card">
+
+<img
+class="recommend-image"
+src="https://cdn-icons-png.flaticon.com/512/727/727218.png">
+
+<h3>{{ track.name }}</h3>
+
+<p>{{ track.artist.name }}</p>
+
+</div>
+</div>
+
+{% endfor %}
+
+</div>
+
+{% endif %}
+
+</body>
+</html>

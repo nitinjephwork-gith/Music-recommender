@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Favorites</title>
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<nav>
+
+<div class="logo">
+🎵 Music Recommender
+</div>
+
+<div class="links">
+<a href="/">Home</a>
+<a href="/favorites">Favorites</a>
+<a href="/playlists">History</a>
+</div>
+
+</nav>
+
+<h1 class="page-title">
+Favorite Songs
+</h1>
+
+<div class="grid">
+
+{% for song in songs %}
+
+<div class="card">
+
+<h3>{{ song.song_name }}</h3>
+
+<p>{{ song.artist }}</p>
+
+</div>
+
+{% endfor %}
+
+</div>
+
+</body>
+</html>
